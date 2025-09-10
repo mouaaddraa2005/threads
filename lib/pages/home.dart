@@ -129,97 +129,99 @@ class _HomeFeedState extends State<HomeFeed> {
 
       drawer: Drawer(
         backgroundColor: Colors.black,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: const [
-                  Text('Feeds',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold)),
-                  Spacer(),
-                  Icon(Icons.add_circle_outline_sharp,
-                      color: Colors.grey, size: 28),
-                  SizedBox(width: 20),
-                  Icon(Icons.mode_edit_outlined,
-                      color: Colors.grey, size: 28),
-                ],
-              ),
-              const SizedBox(height: 20),
-
-              /// 🔹 Buttons row (Favorite + Save)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Colors.grey),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: const [
+                    Text('Feeds',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold)),
+                    Spacer(),
+                    Icon(Icons.add_circle_outline_sharp,
+                        color: Colors.grey, size: 28),
+                    SizedBox(width: 20),
+                    Icon(Icons.mode_edit_outlined,
+                        color: Colors.grey, size: 28),
+                  ],
+                ),
+                const SizedBox(height: 20),
+          
+                /// 🔹 Buttons row (Favorite + Save)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: Colors.grey),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: Colors.black,
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: Colors.black,
+                        onPressed: () {},
+                        icon: const Icon(Icons.favorite_border,
+                            color: Colors.white, size: 22),
+                        label: const SizedBox.shrink(), // no text
                       ),
-                      onPressed: () {},
-                      icon: const Icon(Icons.favorite_border,
-                          color: Colors.white, size: 22),
-                      label: const SizedBox.shrink(), // no text
+                    ),
+                    const SizedBox(width: 20),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: Colors.grey),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: Colors.black,
+                        ),
+                        onPressed: () {},
+                        icon: const Icon(Icons.bookmark_border,
+                            color: Colors.white, size: 22),
+                        label: const SizedBox.shrink(), // no text
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 30),
+          
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.grey[900],
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: const [
+                        Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Text('\tFor you',
+                              style:
+                              TextStyle(color: Colors.white, fontSize: 16)),
+                        ),
+                        Divider(height: 1, color: Colors.grey, thickness: 0.5),
+                        Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Text('\tFollowing',
+                              style:
+                              TextStyle(color: Colors.white, fontSize: 16)),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Colors.grey),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: Colors.black,
-                      ),
-                      onPressed: () {},
-                      icon: const Icon(Icons.bookmark_border,
-                          color: Colors.white, size: 22),
-                      label: const SizedBox.shrink(), // no text
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 30),
-
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.grey[900],
-                  borderRadius: BorderRadius.circular(15),
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Padding(
-                        padding: EdgeInsets.all(12),
-                        child: Text('\tFor you',
-                            style:
-                            TextStyle(color: Colors.white, fontSize: 16)),
-                      ),
-                      Divider(height: 1, color: Colors.grey, thickness: 0.5),
-                      Padding(
-                        padding: EdgeInsets.all(12),
-                        child: Text('\tFollowing',
-                            style:
-                            TextStyle(color: Colors.white, fontSize: 16)),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
