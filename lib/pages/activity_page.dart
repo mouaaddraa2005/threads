@@ -78,13 +78,15 @@ class ActivityPage extends StatelessWidget {
           // 🔹 Tabs row
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
-              children: [
-                _buildTab("All", true),
-                _buildTab("Follows", false),
-                _buildTab("Conversations", false),
-                _buildTab("Reposts", false),
-              ],
+            child: SingleChildScrollView(
+              child: Row(
+                children: [
+                  _buildTab("All", true),
+                  _buildTab("Follows", false),
+                  _buildTab("Conversations", false),
+                  _buildTab("Reposts", false),
+                ],
+              ),
             ),
           ),
 
